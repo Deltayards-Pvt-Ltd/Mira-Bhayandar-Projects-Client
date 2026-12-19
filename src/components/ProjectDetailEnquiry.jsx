@@ -141,6 +141,7 @@ function EnquiryForm({
         email,
         phone,
         message: withProject,
+        projectName,
       });
       setName("");
       setPhone("");
