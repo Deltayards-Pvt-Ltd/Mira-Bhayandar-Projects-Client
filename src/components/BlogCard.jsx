@@ -50,6 +50,8 @@ function CalendarIcon({ className }) {
 export default function BlogCard({ blog, assetUrl, priority = false }) {
   const imgSrc = blog?.image ? assetUrl(String(blog.image)) : "";
   const badge = String(blog?.tagline ?? "").trim() || "Update";
+  const summary = String(blog?.summary ?? "").trim();
+  const preview = summary || excerptFromContent(blog?.content);
   const dateStr = formatBlogDate(blog);
   const id = blog?._id != null ? String(blog._id) : "";
   const href = id ? `/blogs/${id}` : "/blogs";
@@ -96,7 +98,7 @@ export default function BlogCard({ blog, assetUrl, priority = false }) {
         </h3>
 
         <p className="mb-3 line-clamp-3 flex-1 font-sans text-sm leading-relaxed text-navy/60 md:text-[15px]">
-          {excerptFromContent(blog?.content)}
+          {preview}
         </p>
 
         {blog?.writer ? (
